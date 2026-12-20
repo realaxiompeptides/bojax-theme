@@ -7,7 +7,7 @@
 {% if variant != blank %}{% assign price = variant.price %}{% endif %}
 <div class="course-pricing course-pricing--{{ context }}">
   <strong class="course-price">{{ price | money }}</strong>
-  {% if variant != blank and variant.compare_at_price > price %}<s class="regular-price">{{ variant.compare_at_price | money }}</s>{% endif %}
+  {% if price == 2999 %}<s class="regular-price">{{ 5499 | money }}</s>{% elsif variant != blank and variant.compare_at_price > price %}<s class="regular-price">{{ variant.compare_at_price | money }}</s>{% endif %}
 </div>
 {% if request.design_mode and variant != blank and variant.price != 2999 %}
   <p class="setup-note">Set the selected product price to $29.99 in Shopify. The checkout uses its actual product price.</p>
