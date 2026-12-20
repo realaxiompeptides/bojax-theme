@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Bojax Method",
-    "theme_version": "2.5.0",
+    "theme_version": "2.6.0",
     "theme_author": "Bojax",
     "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/"
@@ -41,30 +41,19 @@
       },
       {
         "type": "checkbox",
-        "id": "sale_enabled",
-        "label": "Enable limited-time offer messaging",
+        "id": "show_cycle_timer",
+        "label": "Show repeating countdown",
         "default": true
       },
       {
-        "type": "text",
-        "id": "sale_deadline",
-        "label": "Sale deadline (editable date and time)",
-        "default": "2026-12-19T22:44:39-08:00",
-        "info": "Enter the genuine end timestamp with its timezone, for example 2026-12-19T22:45:00-08:00. The timer expires instead of restarting."
-      },
-      {
-        "type": "number",
-        "id": "offer_sale_price",
-        "label": "Advertised sale price in cents",
-        "default": 2999,
-        "info": "Used when the course is not selected. Actual checkout price always comes from the selected product."
-      },
-      {
-        "type": "number",
-        "id": "offer_regular_price",
-        "label": "Regular price in cents",
-        "default": 5499,
-        "info": "Set to the genuine regular price. Configure the product compare-at price and scheduled price change in Shopify."
+        "type": "range",
+        "id": "cycle_minutes",
+        "label": "Countdown interval in minutes",
+        "min": 15,
+        "max": 240,
+        "step": 5,
+        "default": 120,
+        "info": "A repeating personal countdown. Does not change product price or expire your purchase."
       }
     ]
   }

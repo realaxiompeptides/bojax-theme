@@ -21,17 +21,18 @@
       </div>
       {% endif %}
     </div>
-    <div class="reviews-grid">
+    <div class="reviews-grid" id="ReviewGrid-{{ section.id }}" data-review-grid>
+      {% assign visible_index = 0 %}
       {% for block in section.blocks %}
         {% if block.settings.published and block.settings.review_text != blank %}
-          <article class="review-card" {{ block.shopify_attributes }}>
+          {% assign visible_index = visible_index | plus: 1 %}<article class="review-card"{% if visible_index > 3 %} data-review-extra hidden{% endif %} {{ block.shopify_attributes }}>
             <div class="review-card-top">{% render 'bojax-stars', rating: block.settings.rating %}<time>{{ block.settings.review_date | escape }}</time></div>
             <h3>{{ block.settings.name | escape }}</h3>
             <p>{{ block.settings.review_text | escape }}</p>
             {% if block.settings.verified_purchase %}<div class="verified-review">{% render 'fa-icon', name: 'circle_check' %} Verified customer</div>{% endif %}
           </article>
         {% elsif display_samples or request.design_mode %}
-          <article class="review-card review-card--sample" {{ block.shopify_attributes }}>
+          {% assign visible_index = visible_index | plus: 1 %}<article class="review-card review-card--sample"{% if visible_index > 3 %} data-review-extra hidden{% endif %} {{ block.shopify_attributes }}>
             <div class="review-card-top">{% render 'bojax-stars', rating: block.settings.rating %}<time>{{ block.settings.review_date | escape }}</time></div>
             <h3>{{ block.settings.sample_name | default: "Example customer" | escape }}</h3>
             <p>{{ block.settings.sample_text | escape }}</p>
@@ -41,7 +42,8 @@
         {% endif %}
       {% endfor %}
     </div>
-    {% if section.settings.confirm_summary or has_published_reviews %}<div class="reviews-action"><a class="button button--primary purchase-cta" href="#offer"><span data-sale-only hidden>CLAIM OFFER NOW</span><span data-sale-fallback>ASCEND NOW</span>{% render 'fa-icon', name: 'arrow' %}</a></div>{% endif %}
+    {% if visible_index > 3 %}<div class="review-toggle-wrap"><button type="button" class="review-toggle" aria-expanded="false" aria-controls="ReviewGrid-{{ section.id }}" data-review-toggle><span data-review-toggle-label>See more</span>{% render 'fa-icon', name: 'chevron' %}</button></div>{% endif %}
+    {% if section.settings.confirm_summary or has_published_reviews %}<div class="reviews-action"><a class="button button--primary purchase-cta" href="#offer">ASCEND NOW{% render 'fa-icon', name: 'arrow' %}</a></div>{% endif %}
   </div>
 </section>
 {% endif %}

@@ -13,7 +13,7 @@
   {{ 'bojax.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'bojax.js' | asset_url }}" defer></script>
 </head>
-<body data-sale-enabled="{{ settings.sale_enabled }}" data-sale-deadline="{{ settings.sale_deadline | escape }}">
+<body data-cycle-enabled="{{ settings.show_cycle_timer }}" data-cycle-minutes="{{ settings.cycle_minutes | default: 120 }}">
   <a class="skip-link" href="#MainContent">Skip to content</a>
   {% section 'announcement-bar' %}
   {% section 'header' %}

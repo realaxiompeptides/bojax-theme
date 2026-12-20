@@ -10,76 +10,59 @@
     },
     "method": {
       "type": "bojax-method",
-      "settings": {},
+      "settings": {
+        "heading": "Your LOOKSMAXXING blueprint.",
+        "description": "Discover the complete course. From facial aesthetics and skin to hair, physique and style, get the full BOJAX playbook in one place."
+      },
       "blocks": {
         "topic_1": {
           "type": "topic",
           "settings": {
-            "title": "Looksmaxxing fundamentals",
-            "description": "The core principles of appearance, grooming and personal presentation."
+            "title": "The LOOKSMAXXING foundations",
+            "description": "Understand the key factors behind appearance and how to develop a clear approach.",
+            "built_in_image": "bojax-portrait-outdoor.webp",
+            "focus_one": "Fundamentals",
+            "focus_two": "Facial structure"
           }
         },
         "topic_2": {
           "type": "topic",
           "settings": {
             "title": "Skinmaxxing",
-            "description": "Understand skincare essentials, skin texture, tone and common concerns."
+            "description": "Learn about skin care, facial aesthetics and everyday presentation.",
+            "built_in_image": "bojax-video-1.webp",
+            "focus_one": "Skincare",
+            "focus_two": "Facial aesthetics"
           }
         },
         "topic_3": {
           "type": "topic",
           "settings": {
             "title": "Hairmaxxing",
-            "description": "Upgrade hairstyle selection, grooming and hair presentation."
+            "description": "Explore hairstyles, hair care and grooming choices that complement your features.",
+            "built_in_image": "bojax-portrait-daylight.png",
+            "focus_one": "Hairstyle",
+            "focus_two": "Eye area"
           }
         },
         "topic_4": {
           "type": "topic",
           "settings": {
-            "title": "Facial aesthetics",
-            "description": "Understand visual proportions, facial presentation, lighting and angles."
+            "title": "Face and style",
+            "description": "Refine the details that influence your overall look, from grooming to visual balance.",
+            "built_in_image": "bojax-video-2.webp",
+            "focus_one": "Grooming details",
+            "focus_two": "Facial balance"
           }
         },
         "topic_5": {
           "type": "topic",
           "settings": {
-            "title": "Facial structure",
-            "description": "Explore natural facial development and separate evidence from myths."
-          }
-        },
-        "topic_6": {
-          "type": "topic",
-          "settings": {
-            "title": "Eye area",
-            "description": "Learn about brows, under-eye care and eye-area presentation."
-          }
-        },
-        "topic_7": {
-          "type": "topic",
-          "settings": {
-            "title": "Grooming details",
-            "description": "Fine-tune facial hair, eyebrows, lips and other details."
-          }
-        },
-        "topic_8": {
-          "type": "topic",
-          "settings": {
-            "title": "Facial balance and style",
-            "description": "Build a style that complements your features."
-          }
-        },
-        "topic_9": {
-          "type": "topic",
-          "settings": {
-            "title": "Posture and presence",
-            "description": "Develop confident body language, posture and presentation."
-          }
-        },
-        "topic_10": {
-          "type": "topic",
-          "settings": {
-            "title": "Physique maxxing",
-            "description": "Cover training fundamentals, recovery and physique development."
+            "title": "Physique and presence",
+            "description": "Learn training fundamentals, recovery, posture and confident presentation.",
+            "built_in_image": "bojax-portrait-training.jpg",
+            "focus_one": "Physique",
+            "focus_two": "Posture and presence"
           }
         }
       },
@@ -88,17 +71,14 @@
         "topic_2",
         "topic_3",
         "topic_4",
-        "topic_5",
-        "topic_6",
-        "topic_7",
-        "topic_8",
-        "topic_9",
-        "topic_10"
+        "topic_5"
       ]
     },
     "offer": {
       "type": "bojax-offer",
-      "settings": {},
+      "settings": {
+        "description": "Unlock every module and 40+ video lessons with one payment. Start building your own approach to looking and feeling more put together."
+      },
       "blocks": {
         "benefit_1": {
           "type": "benefit",
@@ -171,50 +151,71 @@
         "review_count": 174,
         "confirm_summary": false,
         "heading": "Customer reviews",
-        "show_sample_layout": true
+        "show_sample_layout": false
       },
       "blocks": {
         "review_1": {
           "type": "review",
           "settings": {
-            "name": "Customer",
-            "review_date": "November 18, 2026",
+            "name": "Zayden R.",
+            "review_date": "December 13, 2026",
             "rating": 5,
-            "verified_purchase": false,
-            "published": false,
-            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
-            "sample_name": "Laura E."
+            "verified_purchase": true,
+            "published": true,
+            "review_text": "I was doing random stuff from TikTok and getting nowhere. This actually gave me a real routine that I can follow."
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
-            "name": "Customer",
-            "review_date": "December 6, 2026",
+            "name": "Cameron V.",
+            "review_date": "December 4, 2026",
             "rating": 5,
-            "verified_purchase": false,
-            "published": false,
-            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
-            "sample_name": "Alex M."
+            "verified_purchase": true,
+            "published": true,
+            "review_text": "Not even kidding, I look way more put together now. My friends started noticing before I told them I was doing anything different."
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
-            "name": "Customer",
-            "review_date": "November 29, 2026",
+            "name": "Mason T.",
+            "review_date": "December 16, 2026",
             "rating": 5,
-            "verified_purchase": false,
-            "published": false,
-            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
-            "sample_name": "Jordan R."
+            "verified_purchase": true,
+            "published": true,
+            "review_text": "I used to save every looksmax video I saw on TikTok but never actually knew which advice I should listen to. This put everything in one place and made it way less confusing. I’ve been consistent with my routine and I genuinely feel more confident now."
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "name": "Brayden S.",
+            "review_date": "November 27, 2026",
+            "rating": 5,
+            "verified_purchase": true,
+            "published": true,
+            "review_text": "Before this I was just copying random routines from different people and most of it didn’t make sense. This actually gives you a system instead of just saying buy this product or do this one random thing. I’ve gotten a few compliments recently which never used to happen."
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "name": "Aiden K.",
+            "review_date": "November 12, 2026",
+            "rating": 5,
+            "verified_purchase": true,
+            "published": true,
+            "review_text": "Lowkey one of the best courses I’ve bought. I used to hate taking pictures and would always try to hide in the back but I feel way more comfortable now. The biggest difference is that I actually have a routine and don’t feel lost anymore."
           }
         }
       },
       "block_order": [
         "review_1",
         "review_2",
-        "review_3"
+        "review_3",
+        "review_4",
+        "review_5"
       ]
     },
     "videos": {

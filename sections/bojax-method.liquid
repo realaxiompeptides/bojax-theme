@@ -1,8 +1,46 @@
-<section id="method" class="curriculum"><div class="section-wrap section-space">
-<div class="section-heading split-heading"><div><p class="eyebrow">INSIDE THE COURSE</p><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.description | escape }}</p></div>
-<div class="curriculum-grid">{% for block in section.blocks %}<article class="curriculum-card" {{ block.shopify_attributes }}><div class="curriculum-icon">{% render 'fa-icon', name: 'check' %}</div><div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.description | escape }}</p></div></article>{% endfor %}</div>
-<div class="curriculum-bottom"><p>Get all modules with one payment.</p><a class="button button--outline purchase-cta" href="#offer"><span data-sale-only hidden>CLAIM OFFER NOW</span><span data-sale-fallback>ASCEND NOW</span>{% render 'fa-icon', name: 'arrow' %}</a></div>
-</div></section>
+<section id="method" class="curriculum curriculum--visual">
+  <div class="section-wrap section-space">
+    <div class="section-heading split-heading">
+      <div><p class="eyebrow">WHAT YOU WILL LEARN</p><h2>{{ section.settings.heading | escape }}</h2></div>
+      <p>{{ section.settings.description | escape }}</p>
+    </div>
+    <div class="lesson-grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign image_asset = block.settings.built_in_image
+          if image_asset == blank
+            assign image_asset = 'bojax-portrait-hoodie.webp'
+          endif
+        %}
+        <article class="lesson-card" {{ block.shopify_attributes }}>
+          <div class="lesson-image">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.title }}
+            {% else %}
+              <img src="{{ image_asset | asset_url }}" alt="Bojax portrait" width="512" height="910" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="lesson-content">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+            {% if block.settings.focus_one != blank or block.settings.focus_two != blank %}
+              <div class="lesson-focus">
+                {% if block.settings.focus_one != blank %}<span>{% render 'fa-icon', name: 'check' %} {{ block.settings.focus_one | escape }}</span>{% endif %}
+                {% if block.settings.focus_two != blank %}<span>{% render 'fa-icon', name: 'check' %} {{ block.settings.focus_two | escape }}</span>{% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="curriculum-bottom"><p><strong>15+ modules. 40+ videos. One payment.</strong></p><a class="button button--primary purchase-cta" href="#offer">ASCEND NOW {% render 'fa-icon', name: 'arrow' %}</a></div>
+  </div>
+</section>
 {% schema %}
-{"name":"Bojax curriculum","settings":[{"type":"text","id":"heading","label":"Heading","default":"The ultimate LOOKSMAXXING playbook."},{"type":"textarea","id":"description","label":"Description","default":"Stop piecing together random advice. Get the complete course, with every major looksmaxxing topic organized into clear video lessons."}],"blocks":[{"type":"topic","name":"Course topic","settings":[{"type":"text","id":"title","label":"Topic"},{"type":"textarea","id":"description","label":"Description"}]}],"presets":[{"name":"Bojax curriculum"}]}
+{
+ "name":"Bojax curriculum",
+ "settings":[{"type":"text","id":"heading","label":"Heading","default":"Your LOOKSMAXXING blueprint."},{"type":"textarea","id":"description","label":"Description","default":"Discover the complete course. From facial aesthetics and skin to hair, physique and style, get the full BOJAX playbook in one place."}],
+ "blocks":[{"type":"topic","name":"Course topic","settings":[{"type":"text","id":"title","label":"Topic"},{"type":"textarea","id":"description","label":"Description"},{"type":"image_picker","id":"image","label":"Custom module image"},{"type":"select","id":"built_in_image","label":"Bundled portrait","default":"bojax-portrait-hoodie.webp","options":[{"value":"bojax-portrait-hoodie.webp","label":"Hoodie portrait"},{"value":"bojax-portrait-outdoor.webp","label":"Outdoor portrait"},{"value":"bojax-portrait-training.jpg","label":"Training portrait"},{"value":"bojax-portrait-daylight.png","label":"Daylight portrait"},{"value":"bojax-video-1.webp","label":"Car portrait"},{"value":"bojax-video-2.webp","label":"Indoor portrait"},{"value":"bojax-video-3.webp","label":"Profile portrait"}]},{"type":"text","id":"focus_one","label":"First focus"},{"type":"text","id":"focus_two","label":"Second focus"}]}],
+ "presets":[{"name":"Bojax curriculum"}]
+}
 {% endschema %}

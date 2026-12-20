@@ -1,16 +1,15 @@
 (() => {
  const root = () => window.Shopify?.routes?.root || '/';
- function updateSale() {
-  const end = Date.parse(document.body.dataset.saleDeadline), now = Date.now();
-  const on = document.body.dataset.saleEnabled === 'true' && Number.isFinite(end) && end > now;
-  const remaining = Math.max(0,Math.floor((end-now)/1000)), pad=x=>String(x).padStart(2,'0');
-  document.querySelectorAll('[data-sale-only]').forEach(el=>el.hidden=!on);
-  document.querySelectorAll('[data-sale-fallback]').forEach(el=>el.hidden=on);
-  if (!on) return;
+ const startedAt=(()=>{const key='bojaxFocusTimerStartV26';try{const now=Date.now(),stored=Number(localStorage.getItem(key));if(stored>0&&stored<=now)return stored;localStorage.setItem(key,String(now));return now;}catch(e){return Date.now();}})();
+ function updateCycle(){
+  const timers=document.querySelectorAll('[data-cycle-timer]');if(!timers.length)return;
+  const minutes=Number(document.body.dataset.cycleMinutes)||120,period=Math.max(60,minutes*60)*1000;
+  const elapsed=((Date.now()-startedAt)%period+period)%period;
+  const remaining=Math.ceil((period-elapsed)/1000),pad=x=>String(x).padStart(2,'0');
   const values={hours:Math.floor(remaining/3600),minutes:Math.floor(remaining%3600/60),seconds:remaining%60};
-  Object.entries(values).forEach(([key,value])=>document.querySelectorAll('[data-'+key+']').forEach(el=>el.textContent=pad(value)));
-  
+  timers.forEach(timer=>{Object.entries(values).forEach(([key,value])=>{const el=timer.querySelector('[data-'+key+']');if(el)el.textContent=pad(value);});});
  }
+ document.addEventListener('click',e=>{const toggle=e.target.closest('[data-review-toggle]');if(!toggle)return;const grid=document.getElementById(toggle.getAttribute('aria-controls'));if(!grid)return;const expanded=toggle.getAttribute('aria-expanded')==='true';grid.querySelectorAll('[data-review-extra]').forEach(card=>card.hidden=expanded);toggle.setAttribute('aria-expanded',String(!expanded));const label=toggle.querySelector('[data-review-toggle-label]');if(label)label.textContent=expanded?'See more':'Show less';});
  function closeMenu(){const toggle=document.querySelector('.menu-toggle'),menu=document.querySelector('.mobile-menu');if(toggle&&menu){toggle.setAttribute('aria-expanded','false');menu.hidden=true;}}
  function syncSticky(){const sticky=document.querySelector('[data-sticky-purchase]'),hero=document.querySelector('.hero'),offer=document.getElementById('offer');if(!sticky||!hero||!offer)return;sticky.hidden=!(window.innerWidth<=760&&hero.getBoundingClientRect().bottom<0&&offer.getBoundingClientRect().top>window.innerHeight*.65);document.body.classList.toggle('sticky-visible',!sticky.hidden);}
  document.addEventListener('click',event=>{const toggle=event.target.closest('.menu-toggle');if(toggle){const menu=document.getElementById(toggle.getAttribute('aria-controls'));if(!menu)return;const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));menu.hidden=open;}else if(event.target.closest('.mobile-menu a')||!event.target.closest('.site-header'))closeMenu();});
@@ -44,7 +43,7 @@
  function initializeClips(scope=document){scope.querySelectorAll('[data-clip]').forEach(card=>{if(clipStates.has(card))return;const video=card.querySelector('video'),button=card.querySelector('[data-clip-toggle]');if(!video||!button)return;clipStates.set(card,{manualPause:false,userStarted:false,visible:!clipObserver,ready:!video.dataset.clipScript,pending:null});video.controls=false;video.muted=true;video.playsInline=true;video.disablePictureInPicture=true;video.disableRemotePlayback=true;if(prefersReducedMotion.matches){video.autoplay=false;video.pause();}['play','pause','loadeddata','error'].forEach(event=>video.addEventListener(event,()=>syncClip(card)));button.addEventListener('click',()=>{const state=clipStates.get(card);if(video.paused){state.manualPause=false;state.userStarted=true;state.visible=true;requestClipPlay(card);}else{state.manualPause=true;video.pause();}syncClip(card);});syncClip(card);if(clipObserver)clipObserver.observe(card);else requestClipPlay(card);});}
  initializeClips();
  document.addEventListener('shopify:section:load',event=>initializeClips(event.target));
- updateSale();setInterval(updateSale,1000);syncSticky();
+ updateCycle();setInterval(updateCycle,1000);syncSticky();
  window.addEventListener('scroll',syncSticky,{passive:true});window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();syncSticky();},{passive:true});
- document.addEventListener('shopify:section:load',()=>{updateSale();syncSticky();});
+ document.addEventListener('shopify:section:load',()=>{updateCycle();syncSticky();});
 })();
