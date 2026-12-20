@@ -170,7 +170,8 @@
         "average_rating": "4.9",
         "review_count": 174,
         "confirm_summary": false,
-        "heading": "Customer reviews"
+        "heading": "Customer reviews",
+        "show_sample_layout": true
       },
       "blocks": {
         "review_1": {

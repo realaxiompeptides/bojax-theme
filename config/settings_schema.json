@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Bojax Method",
-    "theme_version": "2.4.0",
+    "theme_version": "2.5.0",
     "theme_author": "Bojax",
     "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/"
@@ -48,9 +48,9 @@
       {
         "type": "text",
         "id": "sale_deadline",
-        "label": "Sale deadline (ISO 8601 with timezone)",
-        "default": "2026-12-19T23:59:59-08:00",
-        "info": "Set the real promotion end time. This controls messaging only; schedule the actual product price or discount separately."
+        "label": "Sale deadline (editable date and time)",
+        "default": "2026-12-19T22:44:39-08:00",
+        "info": "Enter the genuine end timestamp with its timezone, for example 2026-12-19T22:45:00-08:00. The timer expires instead of restarting."
       },
       {
         "type": "number",

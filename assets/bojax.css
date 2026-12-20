@@ -261,3 +261,17 @@ h3{font-size:21px}
 @media(prefers-reduced-motion:reduce){.clip-toggle-icon{transition:none}}
 .hero-copy h1 em{font-size:.85em;overflow-wrap:anywhere}
 @media(max-width:760px){.hero-copy h1 em{font-size:.92em}}
+
+/* More direct landing-page hierarchy */
+.hero-copy h1{font-weight:730;line-height:1.02}
+.hero-copy h1 em{font-size:1em;font-weight:760}
+.hero-description{color:var(--text);font-size:17px;max-width:490px}
+.course-pricing--hero{margin-top:3px}
+.price-urgency{font-weight:650;color:var(--gold)}
+.savings-label{background:var(--gold);color:#211a10;font-weight:750}
+.purchase-cta{letter-spacing:.075em;box-shadow:0 8px 24px #dec79c22}
+.video-heading h2{font-weight:730}
+.video-section .section-space{padding-block:46px 54px}
+.bojax-video-grid{max-width:940px}
+.reviews-section .review-card--sample{border-style:solid}
+@media(max-width:760px){.hero-copy h1{font-size:clamp(42px,11.1vw,59px)}.hero-copy h1 em{font-size:1em}.hero-description{font-size:15px;line-height:1.65}.video-section .section-space{padding-block:30px 38px}}

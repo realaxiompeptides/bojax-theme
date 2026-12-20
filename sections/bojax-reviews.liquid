@@ -6,16 +6,18 @@
    endif
  endfor
 %}
-{% if section.settings.confirm_summary or has_published_reviews or request.design_mode %}
+{% assign display_samples = false %}
+{% if section.settings.show_sample_layout and has_published_reviews == false and section.settings.confirm_summary == false %}{% assign display_samples = true %}{% endif %}
+{% if section.settings.confirm_summary or has_published_reviews or display_samples or request.design_mode %}
 <section id="reviews" class="reviews-section">
   <div class="section-wrap section-space">
     <div class="reviews-heading">
-      <div><p class="eyebrow">CUSTOMER REVIEWS</p><h2>{{ section.settings.heading | escape }}</h2></div>
-      {% if section.settings.confirm_summary or request.design_mode %}
+      <div><p class="eyebrow">{% if display_samples %}SAMPLE REVIEW LAYOUT{% else %}CUSTOMER REVIEWS{% endif %}</p><h2>{{ section.settings.heading | escape }}</h2></div>
+      {% if section.settings.confirm_summary or display_samples or request.design_mode %}
       <div class="reviews-summary">
         {% render 'bojax-stars', rating: 5, size: 'large' %}
-        <div class="reviews-rating"><strong>{{ section.settings.average_rating | escape }}/5</strong><span>Based on {{ section.settings.review_count }} reviews</span></div>
-        {% if request.design_mode and section.settings.confirm_summary == false %}<p class="review-editor-note">Confirm these rating totals before publishing.</p>{% endif %}
+        <div class="reviews-rating"><strong>{{ section.settings.average_rating | escape }}/5</strong><span>{% if section.settings.confirm_summary == false %}Sample rating: {% endif %}Based on {{ section.settings.review_count }} reviews</span></div>
+        {% if section.settings.confirm_summary == false %}<p class="review-editor-note">Illustrative layout, not an actual customer rating.</p>{% endif %}
       </div>
       {% endif %}
     </div>
@@ -28,13 +30,13 @@
             <p>{{ block.settings.review_text | escape }}</p>
             {% if block.settings.verified_purchase %}<div class="verified-review">{% render 'fa-icon', name: 'circle_check' %} Verified customer</div>{% endif %}
           </article>
-        {% elsif request.design_mode %}
+        {% elsif display_samples or request.design_mode %}
           <article class="review-card review-card--sample" {{ block.shopify_attributes }}>
             <div class="review-card-top">{% render 'bojax-stars', rating: block.settings.rating %}<time>{{ block.settings.review_date | escape }}</time></div>
             <h3>{{ block.settings.sample_name | default: "Example customer" | escape }}</h3>
             <p>{{ block.settings.sample_text | escape }}</p>
             <div class="verified-review">{% render 'fa-icon', name: 'circle_check' %} Verified customer (sample)</div>
-            <small class="review-editor-note">Sample review. Editor only.</small>
+            <small class="review-editor-note">Example content, not customer feedback.</small>
           </article>
         {% endif %}
       {% endfor %}
@@ -50,7 +52,7 @@
   {"type":"text","id":"heading","label":"Section heading","default":"What customers are saying"},
   {"type":"text","id":"average_rating","label":"Average rating out of 5","default":"4.9"},
   {"type":"number","id":"review_count","label":"Total review count","default":174},
-  {"type":"checkbox","id":"confirm_summary","label":"Publish confirmed aggregate rating","default":false,"info":"Turn on only when the rating and count match authentic customer feedback."}
+  {"type":"checkbox","id":"show_sample_layout","label":"Show clearly labeled sample review layout","default":true,"info":"Shows examples while genuine reviews are being collected. Turn off before publishing if you do not want the example layout."},{"type":"checkbox","id":"confirm_summary","label":"Publish confirmed aggregate rating","default":false,"info":"Turn on only when the rating and count match authentic customer feedback."}
  ],
  "blocks":[
   {"type":"review","name":"Customer review","settings":[

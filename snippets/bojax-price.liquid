@@ -21,4 +21,4 @@
  {% if variant != blank %}<strong class="course-price">{{ price | money }}</strong>{% else %}<strong class="course-price" data-sale-only hidden>{{ sale_price | money }}</strong><strong class="course-price" data-sale-fallback>{{ regular_price | money }}</strong>{% endif %}
  {% if savings > 0 %}<s class="regular-price" data-sale-only hidden>{{ regular_price | money }}</s><span class="savings-label" data-sale-only hidden>Save {{ savings | money_without_trailing_zeros }}</span>{% endif %}
 </div>
-{% if savings > 0 %}<p class="price-urgency" data-sale-only hidden>{% render 'fa-icon', name: 'clock' %}<span>Price returns to <strong>{{ regular_price | money }}</strong> tonight.</span></p>{% endif %}
+{% if savings > 0 %}<p class="price-urgency" data-sale-only hidden>{% render 'fa-icon', name: 'clock' %}<span>Price returns to <strong>{{ regular_price | money }}</strong> when the offer ends.</span></p>{% endif %}
