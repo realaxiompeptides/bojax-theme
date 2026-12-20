@@ -1,2 +1,28 @@
-<section class="section-wrap cart-page"><h1>Your bag</h1>{% if cart.item_count == 0 %}<p>Your cart is currently empty.</p><a class="button button--light" href="{{ routes.all_products_collection_url }}">Continue shopping →</a>{% else %}<form action="{{ routes.cart_url }}" method="post"><div class="cart-items">{% for item in cart.items %}<div class="cart-item">{% if item.image %}{{ item.image | image_url: width: 200 | image_tag: alt: item.title }}{% endif %}<div><a href="{{ item.url }}">{{ item.product.title }}</a><p>{{ item.final_line_price | money }}</p><label>Qty <input type="number" name="updates[]" value="{{ item.quantity }}" min="0"></label></div></div>{% endfor %}</div><p class="cart-total">Subtotal: {{ cart.total_price | money }}</p><button class="button button--light" type="submit" name="update">Update cart</button><button class="button button--light" type="submit" name="checkout">Checkout →</button></form>{% endif %}</section>
+<section class="section-wrap section-space cart-page">
+  <p class="eyebrow">THE BOJAX METHOD</p><h1>Your order</h1>
+  {% if cart.item_count == 0 %}
+    <div class="cart-empty"><p>Your cart is empty.</p><a class="button button--primary purchase-cta" href="{{ routes.root_url }}#offer">ASCEND NOW {% render 'fa-icon', name: 'arrow' %}</a></div>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-layout">
+      <div class="cart-items">
+      {% for item in cart.items %}
+        <div class="cart-item">
+          {% if item.image %}{{ item.image | image_url: width: 200 | image_tag: alt: item.title }}{% endif %}
+          <div class="cart-item-info"><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<p>{{ item.variant.title | escape }}</p>{% endunless %}<label for="CartQuantity-{{ forloop.index }}">Quantity</label><input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0"></div>
+          <div class="cart-item-price">{{ item.final_line_price | money }}<a href="{{ item.url_to_remove }}" aria-label="Remove {{ item.title | escape }}">Remove</a></div>
+        </div>
+      {% endfor %}
+       <button class="button button--outline" type="submit" name="update">Update cart {% render 'fa-icon', name: 'arrow' %}</button>
+      </div>
+      <aside class="cart-summary">
+        <h2>Order summary</h2>
+        <div class="cart-summary-total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+        <p>Taxes and any applicable delivery charges shown at checkout.</p>
+        <button class="button button--primary purchase-cta" type="submit" name="checkout">COMPLETE MY ORDER {% render 'fa-icon', name: 'arrow' %}</button>
+        <div class="trust-mini"><span>{% render 'fa-icon', name: 'lock' %} Secure checkout</span></div>
+        {% if shop.enabled_payment_types.size > 0 %}<div class="payments" aria-label="Accepted payment methods">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>{% endif %}
+      </aside>
+    </form>
+  {% endif %}
+</section>
 {% schema %}{"name":"Cart"}{% endschema %}

@@ -1,0 +1,11 @@
+{% doc %}
+  Renders green square rating stars using Font Awesome Free.
+  @param {number} [rating] - Star rating from one to five
+  @param {string} [size] - Size modifier
+{% enddoc %}
+{% assign score = rating | default: 5 %}
+<div class="bojax-stars bojax-stars--{{ size | default: 'small' }}" role="img" aria-label="{{ score }} out of 5 stars">
+  {% for star in (1..5) %}
+    <span class="bojax-star{% if star > score %} bojax-star--empty{% endif %}">{% render 'fa-icon', name: 'star' %}</span>
+  {% endfor %}
+</div>

@@ -163,6 +163,54 @@
         "question_2",
         "question_3"
       ]
+    },
+    "reviews": {
+      "type": "bojax-reviews",
+      "settings": {
+        "average_rating": "4.9",
+        "review_count": 174,
+        "confirm_summary": false
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Customer",
+            "review_date": "November 18, 2026",
+            "rating": 5,
+            "verified_purchase": false,
+            "published": false,
+            "sample_text": "The lessons are easy to follow and everything is organized in one place. It makes it much easier to build a consistent routine."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Customer",
+            "review_date": "December 6, 2026",
+            "rating": 5,
+            "verified_purchase": false,
+            "published": false,
+            "sample_text": "I like having a clear plan instead of trying to figure everything out myself. The structure makes the course very straightforward."
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Customer",
+            "review_date": "November 29, 2026",
+            "rating": 5,
+            "verified_purchase": false,
+            "published": false,
+            "sample_text": "The videos are detailed but simple to understand. Having all the topics together is really convenient."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ]
     }
   },
   "order": [
@@ -170,6 +218,7 @@
     "results",
     "method",
     "offer",
+    "reviews",
     "faq"
   ]
 }

@@ -12,3 +12,9 @@ Confirm rights to the photographs and course content before distribution or publ
 
 ## Bundled type and icons
 Inter Variable (SIL Open Font License) and Font Awesome Free 6.7.2 solid SVG icons (CC BY 4.0) by Fonticons, Inc. are embedded without third-party CDN calls. License texts are in the repository's licenses directory.
+
+## Black and gold checkout
+The cart and storefront purchase buttons are themed in this repository. Shopify-hosted checkout is managed separately and cannot be styled by the theme's CSS. On the receiving store, open Shopify Admin > Settings > Checkout > Configurations > Edit > Settings. Set the main background to #151513, order summary background to #1C1C19, accent and button colors to #DEC79C, and use a legible light text treatment where the checkout editor supports it. Choose Inter or the closest available sans-serif font, upload the store logo, verify text contrast and save the intended checkout configuration. The checkout editor controls available settings and default payment button wording.
+
+## Customer reviews
+The reviews section appears immediately above FAQ. The requested rating (4.9/5, 174 reviews) and three dated sample layouts are prefilled for editing only. Turn on the aggregate rating only after confirming the totals. Replace sample copy with authentic customer feedback, enter the actual date and rating, and publish each genuine review. Enable the Verified customer badge only after confirming that customer's purchase. Sample layouts are never shown to public visitors.
