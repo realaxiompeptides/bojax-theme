@@ -1,0 +1,5 @@
+[
+ {"name":"theme_info","theme_name":"Bojax Method","theme_version":"2.0.0","theme_author":"Bojax","theme_documentation_url":"https://help.shopify.com/en/manual/online-store/themes","theme_support_url":"https://help.shopify.com/"},
+ {"name":"Brand & colors","settings":[{"type":"color","id":"background_color","label":"Background","default":"#101010"},{"type":"color","id":"text_color","label":"Text","default":"#f8f5ed"},{"type":"color","id":"accent_color","label":"Champagne gold","default":"#e3bf7d"}]},
+ {"name":"Course offer","settings":[{"type":"product","id":"offer_product","label":"Bojax Method course product","info":"Select the actual course product on each store. Prices and availability come from that product."},{"type":"checkbox","id":"sale_enabled","label":"Enable limited-time offer messaging","default":true},{"type":"text","id":"sale_deadline","label":"Sale deadline (ISO 8601 with timezone)","default":"2026-12-19T23:59:59-08:00","info":"Set the real promotion end time. This controls messaging only; schedule the actual product price or discount separately."}]}
+]

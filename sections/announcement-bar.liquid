@@ -1,0 +1,4 @@
+{% if section.settings.enabled %}<div class="announcement" data-sale-only hidden><a href="{{ routes.root_url }}#offer"><span class="status-dot"></span>{{ section.settings.message | escape }} <span class="announce-divider"></span><span class="announce-action">{{ section.settings.action | escape }} <span aria-hidden="true">→</span></span></a></div>{% endif %}
+{% schema %}
+{"name":"Announcement bar","settings":[{"type":"checkbox","id":"enabled","label":"Show while sale is active","default":true},{"type":"text","id":"message","label":"Sale announcement","default":"Limited-time offer ends today"},{"type":"text","id":"action","label":"Link text","default":"Claim your access"}]}
+{% endschema %}

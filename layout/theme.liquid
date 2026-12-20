@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.background_color }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title | escape }}{% if current_tags %} · {{ current_tags | join: ', ' | escape }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {{ content_for_header }}
+  {% style %}:root{--bg:{{ settings.background_color }};--text:{{ settings.text_color }};--gold:{{ settings.accent_color }};}{% endstyle %}
+  {{ 'bojax.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'bojax.js' | asset_url }}" defer></script>
+</head>
+<body data-sale-enabled="{{ settings.sale_enabled }}" data-sale-deadline="{{ settings.sale_deadline | escape }}">
+  <a class="skip-link" href="#MainContent">Skip to content</a>
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  <main id="MainContent" role="main" tabindex="-1">{{ content_for_layout }}</main>
+  {% section 'footer' %}
+</body>
+</html>

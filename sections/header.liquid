@@ -1,0 +1,12 @@
+<header class="site-header"><div class="header-inner">
+  <button type="button" class="icon-button menu-toggle" aria-label="Open menu" aria-controls="MobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="brand" href="{{ routes.root_url }}" aria-label="{{ section.settings.brand_name | escape }}">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 400 | image_tag: class: 'brand__image', alt: section.settings.brand_name }}{% else %}<span class="brand-mark" aria-hidden="true">B<span></span></span><span class="brand-type">BOJAX<span>THE METHOD</span></span>{% endif %}</a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    {% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% else %}<a href="{{ routes.root_url }}#results">The approach</a><a href="{{ routes.root_url }}#method">What's included</a><a href="{{ routes.root_url }}#faq">FAQ</a>{% endif %}
+  </nav>
+  <div class="header-actions"><a class="header-cta" href="{{ routes.root_url }}#offer">Get access <span aria-hidden="true">↗</span></a><a class="icon-button bag-link" href="{{ routes.cart_url }}" aria-label="Shopping bag ({{ cart.item_count }} items)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>{% if cart.item_count > 0 %}<span class="cart-count">{{ cart.item_count }}</span>{% endif %}</a></div>
+  <nav class="mobile-menu" id="MobileMenu" aria-label="Mobile navigation" hidden>{% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% else %}<a href="{{ routes.root_url }}#results">The approach</a><a href="{{ routes.root_url }}#method">What's included</a><a href="{{ routes.root_url }}#faq">FAQ</a>{% endif %}<a href="{{ routes.root_url }}#offer">Get access →</a></nav>
+</div></header>
+{% schema %}
+{"name":"Header","settings":[{"type":"text","id":"brand_name","label":"Accessible brand name","default":"The Bojax Method"},{"type":"image_picker","id":"logo","label":"Custom logo (optional)"},{"type":"link_list","id":"menu","label":"Navigation menu"}]}
+{% endschema %}
