@@ -18,3 +18,8 @@ The cart and storefront purchase buttons are themed in this repository. Shopify-
 
 ## Customer reviews
 The reviews section appears immediately above FAQ. The requested rating (4.9/5, 174 reviews) and three dated sample layouts are prefilled for editing only. Turn on the aggregate rating only after confirming the totals. Replace sample copy with authentic customer feedback, enter the actual date and rating, and publish each genuine review. Enable the Verified customer badge only after confirming that customer's purchase. Sample layouts are never shown to public visitors.
+
+## TikTok videos
+The three supplied clips are bundled as compressed silent WebM videos and poster stills in assets. Videos autoplay muted, play inline, loop, and use a custom pause or play button with no native browser controls. Motion-sensitive visitors can play clips manually. If a receiving store does not accept a bundled WebM asset, upload the original clips to Shopify Admin > Content > Files and select them in the three video override settings of the Bojax TikTok videos section. The TikTok view-count heading is merchant-editable; verify it matches the actual view total.
+
+The sample customer cards use Lorem ipsum and example names in the theme editor only. Publish the genuine rating and actual reviews once available. A timer is not restarted automatically: the configured sale end time must match the actual promotion.

@@ -31,10 +31,10 @@
         {% elsif request.design_mode %}
           <article class="review-card review-card--sample" {{ block.shopify_attributes }}>
             <div class="review-card-top">{% render 'bojax-stars', rating: block.settings.rating %}<time>{{ block.settings.review_date | escape }}</time></div>
-            <h3>Example review</h3>
+            <h3>{{ block.settings.sample_name | default: "Example customer" | escape }}</h3>
             <p>{{ block.settings.sample_text | escape }}</p>
-            <div class="verified-review">{% render 'fa-icon', name: 'circle_check' %} Verified customer badge example</div>
-            <small class="review-editor-note">Editor only. Replace with real customer feedback to publish.</small>
+            <div class="verified-review">{% render 'fa-icon', name: 'circle_check' %} Verified customer (sample)</div>
+            <small class="review-editor-note">Sample review. Editor only.</small>
           </article>
         {% endif %}
       {% endfor %}
@@ -60,7 +60,7 @@
     {"type":"range","id":"rating","label":"Star rating","min":1,"max":5,"step":1,"default":5},
     {"type":"checkbox","id":"verified_purchase","label":"Customer purchase has been verified","default":false},
     {"type":"checkbox","id":"published","label":"Publish authentic review","default":false},
-    {"type":"textarea","id":"sample_text","label":"Editor-only sample layout text"}
+    {"type":"text","id":"sample_name","label":"Editor-only example name"},{"type":"textarea","id":"sample_text","label":"Editor-only sample layout text"}
   ]}
  ],
  "max_blocks":12,

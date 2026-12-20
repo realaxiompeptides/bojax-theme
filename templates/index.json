@@ -15,71 +15,71 @@
         "topic_1": {
           "type": "topic",
           "settings": {
-            "title": "Grooming fundamentals",
-            "description": "Establish a practical routine for everyday grooming and presentation."
+            "title": "Looksmaxxing fundamentals",
+            "description": "The core principles of appearance, grooming and personal presentation."
           }
         },
         "topic_2": {
           "type": "topic",
           "settings": {
-            "title": "Skincare education",
-            "description": "Explore skincare routines, common concerns and when to consult a professional."
+            "title": "Skinmaxxing",
+            "description": "Understand skincare essentials, skin texture, tone and common concerns."
           }
         },
         "topic_3": {
           "type": "topic",
           "settings": {
-            "title": "Hair and styling",
-            "description": "Understand hair care, hairstyle selection and scalp-care basics."
+            "title": "Hairmaxxing",
+            "description": "Upgrade hairstyle selection, grooming and hair presentation."
           }
         },
         "topic_4": {
           "type": "topic",
           "settings": {
-            "title": "Facial presentation",
-            "description": "Explore facial features, lighting, grooming and practical presentation choices."
+            "title": "Facial aesthetics",
+            "description": "Understand visual proportions, facial presentation, lighting and angles."
           }
         },
         "topic_5": {
           "type": "topic",
           "settings": {
-            "title": "Facial structure education",
-            "description": "Learn about natural facial development and how to distinguish evidence from myths."
+            "title": "Facial structure",
+            "description": "Explore natural facial development and separate evidence from myths."
           }
         },
         "topic_6": {
           "type": "topic",
           "settings": {
-            "title": "Eye-area grooming",
-            "description": "Explore brows, under-eye care and everyday presentation."
+            "title": "Eye area",
+            "description": "Learn about brows, under-eye care and eye-area presentation."
           }
         },
         "topic_7": {
           "type": "topic",
           "settings": {
-            "title": "Detail work",
-            "description": "Refine grooming details such as facial hair, brows and lips."
+            "title": "Grooming details",
+            "description": "Fine-tune facial hair, eyebrows, lips and other details."
           }
         },
         "topic_8": {
           "type": "topic",
           "settings": {
-            "title": "Style and facial balance",
-            "description": "Find styling choices that complement your features."
+            "title": "Facial balance and style",
+            "description": "Build a style that complements your features."
           }
         },
         "topic_9": {
           "type": "topic",
           "settings": {
-            "title": "Posture and presentation",
-            "description": "Explore posture, expression and confident body language."
+            "title": "Posture and presence",
+            "description": "Develop confident body language, posture and presentation."
           }
         },
         "topic_10": {
           "type": "topic",
           "settings": {
-            "title": "Physique and fitness fundamentals",
-            "description": "Learn about training consistency, recovery and general fitness education."
+            "title": "Physique maxxing",
+            "description": "Cover training fundamentals, recovery and physique development."
           }
         }
       },
@@ -169,7 +169,8 @@
       "settings": {
         "average_rating": "4.9",
         "review_count": 174,
-        "confirm_summary": false
+        "confirm_summary": false,
+        "heading": "Customer reviews"
       },
       "blocks": {
         "review_1": {
@@ -180,7 +181,8 @@
             "rating": 5,
             "verified_purchase": false,
             "published": false,
-            "sample_text": "The lessons are easy to follow and everything is organized in one place. It makes it much easier to build a consistent routine."
+            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
+            "sample_name": "Laura E."
           }
         },
         "review_2": {
@@ -191,7 +193,8 @@
             "rating": 5,
             "verified_purchase": false,
             "published": false,
-            "sample_text": "I like having a clear plan instead of trying to figure everything out myself. The structure makes the course very straightforward."
+            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
+            "sample_name": "Alex M."
           }
         },
         "review_3": {
@@ -202,7 +205,8 @@
             "rating": 5,
             "verified_purchase": false,
             "published": false,
-            "sample_text": "The videos are detailed but simple to understand. Having all the topics together is really convenient."
+            "sample_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae mi ut nibh consequat facilisis.",
+            "sample_name": "Jordan R."
           }
         }
       },
@@ -211,10 +215,15 @@
         "review_2",
         "review_3"
       ]
+    },
+    "videos": {
+      "type": "bojax-videos",
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "videos",
     "results",
     "method",
     "offer",
