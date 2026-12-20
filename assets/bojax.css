@@ -308,5 +308,5 @@ h3{font-size:21px}
 }
 
 /* Physique photo crop and compact former price. */
-.lesson-image .lesson-physique-photo{left:auto;right:0;width:200%;max-width:none;object-position:right center;transform:scale(1.28);transform-origin:right bottom}
+.lesson-image .lesson-physique-photo{left:auto;right:-20%;width:200%;max-width:none;object-position:right center;transform:scale(1.28);transform-origin:right bottom}
 .sticky-purchase .sticky-regular-price{font-size:12px;font-weight:500;letter-spacing:0;white-space:nowrap}
