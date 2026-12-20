@@ -156,20 +156,12 @@
             "question": "How long do I have access?",
             "answer": "<p>The offer includes lifetime access to course material.</p>"
           }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Does the course guarantee results?",
-            "answer": "<p>No. The course is educational. Individual results vary based on many personal factors.</p>"
-          }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3",
-        "question_4"
+        "question_3"
       ]
     }
   },

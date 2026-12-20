@@ -1,4 +1,22 @@
-{% if section.settings.enabled %}<div class="announcement" data-sale-only hidden><a href="{{ routes.root_url }}#offer"><span class="status-dot"></span>{{ section.settings.message | escape }} <span class="announce-divider"></span><span class="announce-action">{{ section.settings.action | escape }} <span aria-hidden="true">→</span></span></a></div>{% endif %}
+{% if section.settings.enabled %}
+<div class="announcement" aria-label="Course benefits">
+  <div class="announcement-window">
+    <div class="announcement-track" data-marquee>
+      {% for i in (1..2) %}
+      <div class="announcement-group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        <span>{% render 'fa-icon', name: 'envelope' %}{{ section.settings.message_1 | escape }}</span>
+        <span>{% render 'fa-icon', name: 'video' %}{{ section.settings.message_2 | escape }}</span>
+        <span>{% render 'fa-icon', name: 'card' %}{{ section.settings.message_3 | escape }}</span>
+        <span aria-hidden="true">{% render 'fa-icon', name: 'envelope' %}{{ section.settings.message_1 | escape }}</span>
+        <span aria-hidden="true">{% render 'fa-icon', name: 'video' %}{{ section.settings.message_2 | escape }}</span>
+        <span aria-hidden="true">{% render 'fa-icon', name: 'card' %}{{ section.settings.message_3 | escape }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <button class="announcement-pause" type="button" aria-label="Pause announcement" aria-pressed="false"><span data-pause-icon>{% render 'fa-icon', name: 'pause' %}</span><span data-play-icon hidden>{% render 'fa-icon', name: 'play' %}</span></button>
+</div>
+{% endif %}
 {% schema %}
-{"name":"Announcement bar","settings":[{"type":"checkbox","id":"enabled","label":"Show while sale is active","default":true},{"type":"text","id":"message","label":"Sale announcement","default":"Limited-time offer ends today"},{"type":"text","id":"action","label":"Link text","default":"Claim your access"}]}
+{"name":"Announcement bar","settings":[{"type":"checkbox","id":"enabled","label":"Show announcement bar","default":true},{"type":"text","id":"message_1","label":"First benefit","default":"Instant email access"},{"type":"text","id":"message_2","label":"Second benefit","default":"40+ video lessons"},{"type":"text","id":"message_3","label":"Third benefit","default":"One-time payment"}]}
 {% endschema %}

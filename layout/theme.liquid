@@ -8,7 +8,8 @@
   <title>{{ page_title | escape }}{% if current_tags %} · {{ current_tags | join: ', ' | escape }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   {{ content_for_header }}
-  {% style %}:root{--bg:{{ settings.background_color }};--text:{{ settings.text_color }};--gold:{{ settings.accent_color }};}{% endstyle %}
+  {{ 'inter-variable.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% style %}@font-face{font-family:Inter;src:url("{{ 'inter-variable.woff2' | asset_url }}") format("woff2");font-weight:100 900;font-display:swap;} :root{--bg:{{ settings.background_color }};--text:{{ settings.text_color }};--gold:{{ settings.accent_color }};}{% endstyle %}
   {{ 'bojax.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'bojax.js' | asset_url }}" defer></script>
 </head>
