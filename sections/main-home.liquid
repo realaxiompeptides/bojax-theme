@@ -1,9 +1,16 @@
+{% liquid
+ assign course = settings.offer_product
+ if course == blank
+   assign course = all_products['bojax-method']
+ endif
+ assign variant = course.selected_or_first_available_variant
+%}
 <section class="hero" id="top">
  <div class="hero-content">
   <div class="hero-copy"><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
    <h1>{{ section.settings.headline | escape }}<br><em>{{ section.settings.accent_heading | escape }}</em></h1>
    <p class="hero-description">{{ section.settings.description | escape }}</p>
-   <div class="hero-action"><a class="button button--primary" href="#offer"><span data-sale-only hidden>Get today's offer</span><span data-sale-fallback>Get the Bojax Method</span>{% render 'fa-icon', name: 'arrow' %}</a><p class="micro-copy">{% render 'fa-icon', name: 'circle_check' %} One-time purchase <span class="dot-separator">·</span> No subscription</p></div>
+   <div class="hero-action">{% render 'bojax-price', variant: variant, context: 'hero' %}<a class="button button--primary" href="#offer"><span data-sale-only hidden>Get today's offer</span><span data-sale-fallback>Get the Bojax Method</span>{% render 'fa-icon', name: 'arrow' %}</a><p class="micro-copy">{% render 'fa-icon', name: 'circle_check' %} One-time purchase. No subscription.</p></div>
   </div>
   <div class="hero-media">{% if section.settings.hero_image != blank %}{{ section.settings.hero_image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'hero-image', alt: 'Bojax portrait' }}{% else %}<img class="hero-image" src="{{ 'bojax-portrait-hoodie.webp' | asset_url }}" alt="Bojax portrait wearing a black hoodie" width="982" height="1536" loading="eager" fetchpriority="high">{% endif %}</div>
  </div>

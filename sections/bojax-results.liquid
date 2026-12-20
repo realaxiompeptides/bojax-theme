@@ -1,5 +1,5 @@
 <section class="section-wrap section-space results" id="results">
- <div class="section-heading split-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE APPROACH</p><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.description | escape }}</p></div>
+ <div class="section-heading split-heading"><div><p class="eyebrow">THE APPROACH</p><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.description | escape }}</p></div>
  <div class="portrait-grid">
    <figure class="portrait-card">{% if section.settings.photo_one != blank %}{{ section.settings.photo_one | image_url: width: 900 | image_tag: loading: 'lazy', alt: 'Bojax outdoor portrait' }}{% else %}<img src="{{ 'bojax-portrait-outdoor.webp' | asset_url }}" alt="Bojax outdoor portrait" width="993" height="1536" loading="lazy">{% endif %}</figure>
    <figure class="portrait-card">{% if section.settings.photo_two != blank %}{{ section.settings.photo_two | image_url: width: 900 | image_tag: loading: 'lazy', alt: 'Bojax fitness portrait' }}{% else %}<img src="{{ 'bojax-portrait-training.jpg' | asset_url }}" alt="Bojax wearing headphones at the gym" width="1242" height="2208" loading="lazy">{% endif %}</figure>

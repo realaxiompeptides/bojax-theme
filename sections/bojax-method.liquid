@@ -1,5 +1,5 @@
 <section id="method" class="curriculum"><div class="section-wrap section-space">
-<div class="section-heading split-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> INSIDE THE COURSE</p><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.description | escape }}</p></div>
+<div class="section-heading split-heading"><div><p class="eyebrow">INSIDE THE COURSE</p><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.description | escape }}</p></div>
 <div class="curriculum-grid">{% for block in section.blocks %}<article class="curriculum-card" {{ block.shopify_attributes }}><div class="curriculum-icon">{% render 'fa-icon', name: 'check' %}</div><div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.description | escape }}</p></div></article>{% endfor %}</div>
 <div class="curriculum-bottom"><p>Get all modules with one payment.</p><a class="button button--outline" href="#offer">Unlock the course {% render 'fa-icon', name: 'arrow' %}</a></div>
 </div></section>

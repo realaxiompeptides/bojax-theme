@@ -1,0 +1,24 @@
+{% doc %}
+  Renders the course price, the regular price and savings when a valid offer is active.
+  @param {object} [variant] - Selected course product variant
+  @param {string} [context] - Layout variant, either hero or offer
+{% enddoc %}
+{% liquid
+ assign sale_price = settings.offer_sale_price | default: 2999
+ assign regular_price = settings.offer_regular_price | default: 5499
+ assign price = sale_price
+ if variant != blank
+   assign price = variant.price
+   if variant.compare_at_price > variant.price
+     assign regular_price = variant.compare_at_price
+   elsif variant.price != sale_price
+     assign regular_price = variant.price
+   endif
+ endif
+ assign savings = regular_price | minus: price
+%}
+<div class="course-pricing course-pricing--{{ context }}">
+ {% if variant != blank %}<strong class="course-price">{{ price | money }}</strong>{% else %}<strong class="course-price" data-sale-only hidden>{{ sale_price | money }}</strong><strong class="course-price" data-sale-fallback>{{ regular_price | money }}</strong>{% endif %}
+ {% if savings > 0 %}<s class="regular-price" data-sale-only hidden>{{ regular_price | money }}</s><span class="savings-label" data-sale-only hidden>Save {{ savings | money_without_trailing_zeros }}</span>{% endif %}
+</div>
+{% if savings > 0 %}<p class="price-urgency" data-sale-only hidden>{% render 'fa-icon', name: 'clock' %}<span>Price returns to <strong>{{ regular_price | money }}</strong> tonight.</span></p>{% endif %}

@@ -1,6 +1,6 @@
 {% if section.settings.enabled %}
 <div class="announcement" aria-label="Course benefits">
-  <div class="announcement-window">
+  <div class="announcement-window" tabindex="0" aria-label="Course benefits, focus or hover to pause movement">
     <div class="announcement-track" data-marquee>
       {% for i in (1..2) %}
       <div class="announcement-group"{% if i == 2 %} aria-hidden="true"{% endif %}>
@@ -14,7 +14,6 @@
       {% endfor %}
     </div>
   </div>
-  <button class="announcement-pause" type="button" aria-label="Pause announcement" aria-pressed="false"><span data-pause-icon>{% render 'fa-icon', name: 'pause' %}</span><span data-play-icon hidden>{% render 'fa-icon', name: 'play' %}</span></button>
 </div>
 {% endif %}
 {% schema %}

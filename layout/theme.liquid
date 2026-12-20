@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.background_color }}">
   <link rel="canonical" href="{{ canonical_url }}">
-  <title>{{ page_title | escape }}{% if current_tags %} · {{ current_tags | join: ', ' | escape }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}</title>
+  <title>{{ page_title | escape }}{% if current_tags %} | {{ current_tags | join: ', ' | escape }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   {{ content_for_header }}
   {{ 'inter-variable.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}

@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Bojax Method",
-    "theme_version": "2.1.0",
+    "theme_version": "2.2.0",
     "theme_author": "Bojax",
     "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/"
@@ -36,8 +36,8 @@
       {
         "type": "product",
         "id": "offer_product",
-        "label": "Bojax Method course product",
-        "info": "Select the actual course product on each store. Prices and availability come from that product."
+        "label": "Choose BOJAX Method product",
+        "info": "Select the course product. If omitted, the exact product handle bojax-method is used automatically when available."
       },
       {
         "type": "checkbox",
@@ -49,8 +49,22 @@
         "type": "text",
         "id": "sale_deadline",
         "label": "Sale deadline (ISO 8601 with timezone)",
-        "default": "2026-12-19T22:30:00-08:00",
+        "default": "2026-12-19T23:59:59-08:00",
         "info": "Set the real promotion end time. This controls messaging only; schedule the actual product price or discount separately."
+      },
+      {
+        "type": "number",
+        "id": "offer_sale_price",
+        "label": "Advertised sale price in cents",
+        "default": 2999,
+        "info": "Used when the course is not selected. Actual checkout price always comes from the selected product."
+      },
+      {
+        "type": "number",
+        "id": "offer_regular_price",
+        "label": "Regular price in cents",
+        "default": 5499,
+        "info": "Set to the genuine regular price. Configure the product compare-at price and scheduled price change in Shopify."
       }
     ]
   }

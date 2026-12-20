@@ -146,3 +146,32 @@ h3{font-size:21px}
  .announcement-pause{display:none}
 }
 .offer-price.price-unavailable{font-size:27px;line-height:1.25}
+
+/* Landing page offer refinement */
+.eyebrow-line,.dot-separator,.announce-divider{display:none!important}
+.announcement-group>span:after{content:none}
+.announcement-window:focus .announcement-track,.announcement-window:hover .announcement-track{animation-play-state:paused}
+.announcement-window:focus-visible{outline:2px solid #28221b;outline-offset:-3px}
+.course-pricing{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 7px}
+.course-price{font-size:clamp(46px,6vw,62px);line-height:1.04;font-weight:700;letter-spacing:-.05em;color:var(--text)}
+.regular-price{font-size:22px;line-height:1.2;color:var(--muted);font-weight:450}
+.savings-label{background:#dec79c1c;color:var(--gold);padding:6px 10px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
+.course-pricing--hero .course-price{font-size:42px}
+.course-pricing--hero .regular-price{font-size:20px}
+.course-pricing--offer{margin-top:14px}
+.price-urgency{font-size:13px;line-height:1.45;color:var(--gold);display:flex;gap:8px;align-items:center;margin-bottom:16px;font-weight:500}
+.price-urgency strong{font-weight:700}
+.price-urgency .fa-icon{font-size:13px}
+.hero-action .button,.offer-card .button,.sticky-purchase .button{justify-content:center;text-align:center;gap:10px}
+.hero-action .button .fa-icon,.offer-card .button .fa-icon,.sticky-purchase .button .fa-icon{font-size:13px}
+.hero-action .micro-copy{gap:7px}
+.countdown-heading{font-weight:700;color:var(--gold);font-size:13px}
+@media(max-width:760px){
+ .hero-description{margin-bottom:18px}
+ .course-pricing--hero .course-price{font-size:38px}
+ .course-pricing--hero .regular-price{font-size:19px}
+ .course-pricing--offer .course-price{font-size:51px}
+ .course-pricing{gap:8px}
+ .price-urgency{font-size:12px}
+ .sticky-purchase .button{flex:0 0 55%;font-size:13px}
+}
