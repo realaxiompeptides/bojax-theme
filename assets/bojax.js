@@ -1,11 +1,10 @@
 (() => {
  const root = () => window.Shopify?.routes?.root || '/';
- const startedAt=(()=>{const key='bojaxFocusTimerStartV26';try{const now=Date.now(),stored=Number(localStorage.getItem(key));if(stored>0&&stored<=now)return stored;localStorage.setItem(key,String(now));return now;}catch(e){return Date.now();}})();
  function updateCycle(){
   const timers=document.querySelectorAll('[data-cycle-timer]');if(!timers.length)return;
-  const minutes=Number(document.body.dataset.cycleMinutes)||120,period=Math.max(60,minutes*60)*1000;
-  const elapsed=((Date.now()-startedAt)%period+period)%period;
-  const remaining=Math.ceil((period-elapsed)/1000),pad=x=>String(x).padStart(2,'0');
+  const deadline=Date.parse(document.body.dataset.saleEndAt);
+  if(!Number.isFinite(deadline)||deadline<=Date.now()){timers.forEach(timer=>timer.hidden=true);return;}
+  const remaining=Math.ceil((deadline-Date.now())/1000),pad=x=>String(x).padStart(2,'0');
   const values={hours:Math.floor(remaining/3600),minutes:Math.floor(remaining%3600/60),seconds:remaining%60};
   timers.forEach(timer=>{Object.entries(values).forEach(([key,value])=>{const el=timer.querySelector('[data-'+key+']');if(el)el.textContent=pad(value);});});
  }

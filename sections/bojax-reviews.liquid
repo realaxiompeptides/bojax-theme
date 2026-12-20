@@ -43,7 +43,7 @@
       {% endfor %}
     </div>
     {% if visible_index > 3 %}<div class="review-toggle-wrap"><button type="button" class="review-toggle" aria-expanded="false" aria-controls="ReviewGrid-{{ section.id }}" data-review-toggle><span data-review-toggle-label>See more</span>{% render 'fa-icon', name: 'chevron' %}</button></div>{% endif %}
-    {% if section.settings.confirm_summary or has_published_reviews %}<div class="reviews-action"><a class="button button--primary purchase-cta" href="#offer">ASCEND NOW{% render 'fa-icon', name: 'arrow' %}</a></div>{% endif %}
+    {% if section.settings.confirm_summary or has_published_reviews %}<div class="reviews-action">{% render 'bojax-purchase-link', classes: 'button button--primary purchase-cta' %}</div>{% endif %}
   </div>
 </section>
 {% endif %}

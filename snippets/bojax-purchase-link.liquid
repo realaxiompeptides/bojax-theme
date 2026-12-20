@@ -1,0 +1,8 @@
+{%- liquid
+ assign purchase_course = settings.offer_product
+ if purchase_course == blank
+   assign purchase_course = all_products['bojax-method']
+ endif
+ assign purchase_variant = purchase_course.selected_or_first_available_variant
+-%}
+<a class="{{ classes }}" {% if purchase_course != blank and purchase_variant.available %}{% if purchase_course.has_only_default_variant %}href="{{ routes.cart_url }}/{{ purchase_variant.id }}:1"{% else %}href="{{ purchase_course.url }}"{% endif %}{% else %}aria-disabled="true" role="link" aria-label="Course currently unavailable" title="Course currently unavailable"{% endif %}>{{ label | default: 'ASCEND NOW' }}{% unless no_arrow %} {% render 'fa-icon', name: 'arrow' %}{% endunless %}</a>

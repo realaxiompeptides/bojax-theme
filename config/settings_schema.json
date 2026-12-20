@@ -42,18 +42,14 @@
       {
         "type": "checkbox",
         "id": "show_cycle_timer",
-        "label": "Show repeating countdown",
+        "label": "Show sale countdown",
         "default": true
       },
       {
-        "type": "range",
-        "id": "cycle_minutes",
-        "label": "Countdown interval in minutes",
-        "min": 15,
-        "max": 240,
-        "step": 5,
-        "default": 120,
-        "info": "A repeating personal countdown. Does not change product price or expire your purchase."
+        "type": "text",
+        "id": "sale_end_at",
+        "label": "Sale ends at",
+        "info": "Enter the real promotion end date with timezone, e.g. 2026-12-31T23:59:00-08:00. Leave blank to hide the countdown."
       }
     ]
   }

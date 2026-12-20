@@ -368,3 +368,9 @@ h3{font-size:21px}
  .sticky-purchase .button{flex-basis:53%}
 }
 @media(max-width:360px){.course-pricing--offer .course-price{font-size:39px}.course-pricing--hero .course-price{font-size:34px}.course-saving{font-size:10px}.sticky-purchase .sticky-regular-price{font-size:10px}}
+
+/* Square hero and custom BOJAX crest */
+.hero-media{height:auto;min-height:0;max-height:none;aspect-ratio:1/1;align-self:center}
+.hero-image{object-position:center 40%}
+.brand-mark svg{width:76%;height:76%;display:block}
+a[aria-disabled="true"].purchase-cta,a[aria-disabled="true"].header-cta{cursor:not-allowed;opacity:.75}

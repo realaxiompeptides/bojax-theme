@@ -1,7 +1,7 @@
 <section class="section-wrap section-space cart-page">
   <p class="eyebrow">THE BOJAX METHOD</p><h1>Your order</h1>
   {% if cart.item_count == 0 %}
-    <div class="cart-empty"><p>Your cart is empty.</p><a class="button button--primary purchase-cta" href="{{ routes.root_url }}#offer">ASCEND NOW {% render 'fa-icon', name: 'arrow' %}</a></div>
+    <div class="cart-empty"><p>Your cart is empty.</p>{% render 'bojax-purchase-link', classes: 'button button--primary purchase-cta' %}</div>
   {% else %}
     <form action="{{ routes.cart_url }}" method="post" class="cart-layout">
       <div class="cart-items">
