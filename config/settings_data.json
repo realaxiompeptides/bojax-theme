@@ -4,6 +4,7 @@
     "text_color": "#f8f6f0",
     "accent_color": "#dec79c",
     "show_cycle_timer": true,
-    "cycle_minutes": 120
+    "cycle_minutes": 120,
+    "sale_end_at": "2026-12-21T00:00:00-08:00"
   }
 }
