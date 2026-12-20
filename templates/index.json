@@ -2,7 +2,9 @@
   "sections": {
     "hero": {
       "type": "main-home",
-      "settings": {}
+      "settings": {
+        "description": "Stop piecing together random advice. Get the complete LOOKSMAXXING course with 40+ video lessons on skin, hair, physique, grooming and style."
+      }
     },
     "results": {
       "type": "bojax-results",
@@ -11,15 +13,15 @@
     "method": {
       "type": "bojax-method",
       "settings": {
-        "heading": "Your LOOKSMAXXING blueprint.",
-        "description": "Discover the complete course. From facial aesthetics and skin to hair, physique and style, get the full BOJAX playbook in one place."
+        "heading": "Everything you need to level up.",
+        "description": "15+ modules. 40+ videos. Learn the full BOJAX Method, from the foundations to the finer details."
       },
       "blocks": {
         "topic_1": {
           "type": "topic",
           "settings": {
-            "title": "The LOOKSMAXXING foundations",
-            "description": "Understand the key factors behind appearance and how to develop a clear approach.",
+            "title": "LOOKSMAXXING foundations",
+            "description": "Understand the key principles of appearance and build a clear plan.",
             "built_in_image": "bojax-portrait-outdoor.webp",
             "focus_one": "Fundamentals",
             "focus_two": "Facial structure"
@@ -29,7 +31,7 @@
           "type": "topic",
           "settings": {
             "title": "Skinmaxxing",
-            "description": "Learn about skin care, facial aesthetics and everyday presentation.",
+            "description": "Learn skincare fundamentals and refine everyday presentation.",
             "built_in_image": "bojax-video-1.webp",
             "focus_one": "Skincare",
             "focus_two": "Facial aesthetics"
@@ -39,7 +41,7 @@
           "type": "topic",
           "settings": {
             "title": "Hairmaxxing",
-            "description": "Explore hairstyles, hair care and grooming choices that complement your features.",
+            "description": "Find hairstyles and grooming choices that work with your features.",
             "built_in_image": "bojax-portrait-daylight.png",
             "focus_one": "Hairstyle",
             "focus_two": "Eye area"
@@ -49,7 +51,7 @@
           "type": "topic",
           "settings": {
             "title": "Face and style",
-            "description": "Refine the details that influence your overall look, from grooming to visual balance.",
+            "description": "Refine facial presentation, grooming and your personal style.",
             "built_in_image": "bojax-video-2.webp",
             "focus_one": "Grooming details",
             "focus_two": "Facial balance"
@@ -59,7 +61,7 @@
           "type": "topic",
           "settings": {
             "title": "Physique and presence",
-            "description": "Learn training fundamentals, recovery, posture and confident presentation.",
+            "description": "Build training knowledge, better posture and confident presentation.",
             "built_in_image": "physique-card.jpg",
             "focus_one": "Physique",
             "focus_two": "Posture and presence"

@@ -14,19 +14,32 @@
           if image_asset == blank
             assign image_asset = 'bojax-portrait-hoodie.webp'
           endif
+          assign show_photo = false
+          if forloop.first or forloop.last or block.settings.image != blank
+            assign show_photo = true
+          endif
         %}
-        <article class="lesson-card" {{ block.shopify_attributes }}>
-          <div class="lesson-image">
-            {% if block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.title }}
-            {% else %}
-              {% if image_asset == 'physique-card.jpg' %}
+        <article class="lesson-card{% if show_photo %} lesson-card--photo{% else %} lesson-card--compact{% endif %}{% if forloop.first %} lesson-card--lead{% endif %}{% if forloop.last %} lesson-card--final{% endif %}" {{ block.shopify_attributes }}>
+          {% if show_photo %}
+            <div class="lesson-image">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.title }}
+              {% elsif image_asset == 'physique-card.jpg' %}
                 <img class="lesson-physique-photo" src="{{ image_asset | asset_url }}" alt="Shirtless physique photo" width="602" height="380" loading="lazy">
               {% else %}
                 <img src="{{ image_asset | asset_url }}" alt="Bojax portrait" width="512" height="910" loading="lazy">
               {% endif %}
-            {% endif %}
-          </div>
+            </div>
+          {% else %}
+            <div class="lesson-topic-icon">
+              {% case forloop.index %}
+                {% when 2 %}{% render 'fa-icon', name: 'shield' %}
+                {% when 3 %}{% render 'fa-icon', name: 'bolt' %}
+                {% when 4 %}{% render 'fa-icon', name: 'star' %}
+                {% else %}{% render 'fa-icon', name: 'circle_check' %}
+              {% endcase %}
+            </div>
+          {% endif %}
           <div class="lesson-content">
             <h3>{{ block.settings.title | escape }}</h3>
             <p>{{ block.settings.description | escape }}</p>
